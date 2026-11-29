@@ -2251,20 +2251,20 @@
         <ul class="nav-main" aria-label="Desktop navigation">
           <li class="nav-item active"><a href="/" aria-current="page">Home</a></li>
           <li class="nav-item"><a href="/about/">About</a></li>
-          <li class="nav-item"><a href="/products/">Products</a></li>
+          <li class="nav-item"><a href="/products">Products</a></li>
           <!-- <li class="nav-item"><a href="#why">Why choose us</a></li>
-          <li class="nav-item"><a href="#reviews">Reviews</a></li>
-          <li class="nav-item"><a href="#faq">FAQ</a></li> -->
+          <li class="nav-item"><a href="/" data-section="reviews">Reviews</a></li>
+          <li class="nav-item"><a href="/" data-section="faq">FAQ</a></li> -->
           <li class="nav-item"><a href="/contact/">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
-          <a class="icon-button wishlist-link" href="/wishlist/" aria-label="View your wishlist">
+          <a class="icon-button wishlist-link" href="/wishlist" aria-label="View your wishlist">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.8 8.8c0 5.3-8.8 10.2-8.8 10.2S3.2 14.1 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"></path>
             </svg>
           </a>
-          <a class="icon-button cart-btn" href="/cart/" aria-label="View your cart">
+          <a class="icon-button cart-btn" href="/cart" aria-label="View your cart">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="9" cy="19" r="1.4"></circle>
               <circle cx="17" cy="19" r="1.4"></circle>
@@ -2293,12 +2293,12 @@
         <ul class="mobile-list">
           <li class="mobile-item"><a href="/" aria-current="page"><span>Home</span><span>01</span></a></li>
           <li class="mobile-item"><a href="/about/"><span>About</span><span>02</span></a></li>
-          <li class="mobile-item"><a href="/products/"><span>Products</span><span>03</span></a></li>
+          <li class="mobile-item"><a href="/products"><span>Products</span><span>03</span></a></li>
           <li class="mobile-item"><a href="/contact/"><span>Contact</span><span>04</span></a></li>
         </ul>
 
         <div class="mobile-order">
-          <a href="#order" class="primary-btn" style="width: 100%;">Order Now</a>
+          <a href="/" data-section="order" class="primary-btn" style="width: 100%;">Order Now</a>
         </div>
       </div>
     </div>
@@ -2315,7 +2315,7 @@
           preload="auto"
           aria-hidden="true"
         >
-          <source src="assets/cakery-hero-new.mp4" type="video/mp4" />
+          <source src="/assets/cakery-hero-new.mp4" type="video/mp4" />
         </video>
         <div class="hero-grid">
           <div class="hero-copy">
@@ -2457,7 +2457,7 @@
             </article>
           </div>
           <div class="collection-footer">
-            <a class="primary-btn" href="/products/">View All Products <span aria-hidden="true"></span></a>
+            <a class="primary-btn" href="/products">View All Products <span aria-hidden="true"></span></a>
           </div>
         </div>
       </section>
@@ -2468,10 +2468,10 @@
             <!-- <span class="eyebrow">About the cakery</span> -->
             <h2 id="about-heading">What Is The Cakery?</h2>
             <p>
-              The Cakery is a bakery in Kerala, run by The Borma & Co. We started in Kannur and later opened a second branch in Taliparamba. Our Kannur branch is the place for cakes in Kannur, small snacks and jar cakes.
+              The Cakery is a cafe and cake shop in Kannur, Kerala run by The Borma & Co. We started in Kannur and later opened a second branch in Taliparamba. We will soon open our outlet in Thalassery and Kanhangad. Our Kannur branch is the place for cakes in Kannur, small snacks and jar cakes.
             </p>
             <p>
-              Our Taliparamba branch is bigger and has a wider range of cakes and snacks. We make birthday, wedding, anniversary and custom cakes. We also sell pastries, brownies, cupcakes, shakes and cafe items like pasta.
+              Our Taliparamba branch is bigger and has a wider range of cakes and snacks. We make birthday, wedding, anniversary and custom cakes. We also sell pastries, brownies, cupcakes, shakes and cafe items like pastas.
             </p>
             <p>
               We use quality ingredients and prepare every order fresh. With several delivery vehicles, we can handle many orders at once, and delivery is free within 20 km. To order, call or WhatsApp <a href="tel:+91 8547553300">+91 8547553300</a> with the cake, flavour, size, date and delivery address.
@@ -2797,9 +2797,9 @@
         <div>
           <h3 style="margin: 0 0 14px; font-size: 1.1rem;">Explore</h3>
           <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="/about/">About</a></li>
-            <li><a href="/products/">Products</a></li>
+            <li><a href="/products">Products</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
@@ -2808,8 +2808,8 @@
         <div>
           <h3 style="margin: 0 0 14px; font-size: 1.1rem;">Shop</h3>
           <ul class="footer-links">
-            <li><a href="#reviews">Reviews</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="/" data-section="reviews">Reviews</a></li>
+            <li><a href="/" data-section="faq">FAQ</a></li>
             <li><a href="/contact/">Contact</a></li>
             <li><a href="tel:+918547553300">Delivery</a></li>
           </ul>
@@ -2879,24 +2879,23 @@
           return true;
         }
 
-        // In-page links scroll smoothly without adding #section to the URL
+        // Handle data-section links: smooth-scroll on home page, sessionStorage on other pages
         document.addEventListener('click', (event) => {
-          const link = event.target.closest('a[href^="#"]');
+          const link = event.target.closest('a[data-section]');
           if (!link) return;
-          const id = link.getAttribute('href').slice(1);
-          if (!id || !scrollToSection(id, 'smooth')) return;
-
+          const section = link.getAttribute('data-section');
           event.preventDefault();
+          scrollToSection(section, 'smooth');
           if (mobileMenu && mobileMenu.classList.contains('open')) {
             toggleMenu(false);
           }
         });
 
-        // Arriving from another page (e.g. index.html#cakes): scroll there, then clean the URL
-        if (window.location.hash) {
-          const initialId = decodeURIComponent(window.location.hash.slice(1));
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
-          window.addEventListener('load', () => scrollToSection(initialId, 'instant'));
+        // On page load, check sessionStorage for a target section (arriving from other pages)
+        var scrollTarget = sessionStorage.getItem('cakery-scroll-target');
+        if (scrollTarget) {
+          sessionStorage.removeItem('cakery-scroll-target');
+          window.addEventListener('load', () => scrollToSection(scrollTarget, 'instant'));
         }
 
         if (menuToggle) {
@@ -3035,7 +3034,7 @@
               setWishlist(wishlist);
             }
 
-            window.location.href = '/wishlist/';
+            window.location.href = '/wishlist';
           });
         });
 

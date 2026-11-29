@@ -9,6 +9,8 @@
   <meta name="description" content="Search products from The Cakery, Kannur.">
 
   <title>Search Products | The Cakery</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://thecakery.in/search-results">
 
 
   <style>
@@ -1881,6 +1883,16 @@
   </script>
 
 <script src="/seasonal/santa-hat.js"></script>
+
+  <script>
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[data-section]');
+    if (!link) return;
+    e.preventDefault();
+    sessionStorage.setItem('cakery-scroll-target', link.getAttribute('data-section'));
+    window.location.href = '/';
+  });
+  </script>
 </body>
 
 </html>
