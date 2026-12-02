@@ -7,7 +7,7 @@
     <meta name="description" content="Your cart at The Cakery." />
     <title>Your Cart | The Cakery</title>
     <meta name="robots" content="noindex">
-    <link rel="canonical" href="https://thecakery.in/cart">
+    <link rel="canonical" href="https://thecakery.in/cart/">
     <style>
       @font-face {
         font-family: "Metropolis";
@@ -137,6 +137,7 @@
       .cart-summary h2 { margin: 0 0 22px; font-size: 1.35rem; }
       .summary-row { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; color: var(--text-soft); }
       .summary-total { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--beige-100); font-size: 1.2rem; font-weight: 700; }
+      .checkout-note { margin: 18px 0 0; color: var(--text-muted); font-size: 0.88rem; }
 
       .primary-button {
         display: flex;
@@ -217,7 +218,8 @@
           <div class="summary-row"><span>Items</span><span id="item-count">0</span></div>
           <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
           <div class="summary-row summary-total"><span>Total</span><span id="total">₹0</span></div>
-          <button class="primary-button" type="button" id="checkout-button">Proceed to checkout</button>
+          <button class="primary-button" type="button" id="checkout-button">Send order via WhatsApp</button>
+          <p class="checkout-note">This opens a prefilled WhatsApp order for confirmation. No online payment is taken here.</p>
         </aside>
       </div>
     </main>
@@ -359,5 +361,6 @@
       window.location.href = '/';
     });
     </script>
+  <script src="/seasonal/snowfall.js" defer></script>
   </body>
 </html>

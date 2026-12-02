@@ -4,8 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Browse cakes, jar cakes, snacks & shakes from The Cakery, Kannur. Prices from ₹170. Order on WhatsApp with free delivery within 20 km." />
+  <meta name="description" content="Browse fresh cakes, jar cakes, snacks and shakes from The Cakery in Kannur and Taliparamba. Order online for WhatsApp confirmation and free delivery within 20 km." />
   <link rel="canonical" href="https://thecakery.in/products/"/>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Cakery" />
+  <meta property="og:title" content="Fresh Cakes, Desserts &amp; Snacks | The Cakery" />
+  <meta property="og:description" content="Browse fresh cakes, jar cakes, snacks and shakes in Kannur and Taliparamba. Add items to your cart for WhatsApp order confirmation." />
+  <meta property="og:url" content="https://thecakery.in/products/" />
+  <meta property="og:image" content="https://thecakery.in/assets/cakery-logo-transparent.png" />
   <link rel="icon" href="/assets/Cakery-fav-icon.png">
   <!-- Paste inside <head> of products.html -->
 <script type="application/ld+json">
@@ -3557,7 +3563,7 @@
   ]
 }
 </script>
-  <title>Cakes, Jar Cakes & Snacks in Kannur | The Cakery</title>
+  <title>Cakes, Jar Cakes &amp; Snacks in Kannur &amp; Taliparamba | The Cakery</title>
   <style>
     @font-face {
       font-family: "Metropolis";
@@ -3738,8 +3744,8 @@
 
     .icon-button {
       display: grid;
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       place-items: center;
       border: 1px solid rgba(243, 229, 202, 0.18);
       border-radius: 50%;
@@ -3790,6 +3796,7 @@
       position: fixed;
       z-index: 1100;
       inset: 0;
+      overflow: clip;
       display: none;
       background: rgba(4, 37, 28, 0.96);
       backdrop-filter: blur(16px);
@@ -3829,8 +3836,8 @@
     }
 
     .close-menu {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: 1px solid rgba(243, 229, 202, 0.18);
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.02);
@@ -4029,8 +4036,8 @@
       z-index: 2;
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border: 1px solid rgba(243, 229, 202, 0.3);
       border-radius: 50%;
       background: rgba(4, 37, 28, 0.82);
@@ -4275,19 +4282,7 @@
 
     @media (max-width: 600px) {
       .social-float {
-        right: 14px;
-        bottom: 18px;
-        gap: 10px;
-      }
-
-      .social-float .social-icon {
-        width: 54px;
-        height: 54px;
-      }
-
-      .social-float .social-icon svg {
-        width: 29px;
-        height: 29px;
+        display: none;
       }
     }
 
@@ -4431,8 +4426,8 @@
       .category-filter-btn,
       .cake-filter-btn {
         flex: 0 0 auto;
-        min-height: 38px;
-        padding: 8px 16px;
+        min-height: 44px;
+        padding: 10px 16px;
         font-size: 0.84rem;
       }
     }
@@ -4622,7 +4617,7 @@
           </svg>
         </a>
         <a href="tel:+918547553300" class="primary-btn">Order Now</a>
-        <button class="icon-button mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <button class="icon-button mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M3 7h18M3 12h18M3 17h18"></path>
           </svg>
@@ -4631,7 +4626,7 @@
     </nav>
   </header>
 
-  <div class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-menu-inner">
       <div class="mobile-head">
         <a href="/" class="brand" aria-label="The Cakery home">
@@ -4657,7 +4652,7 @@
         <span class="eyebrow">The Cakery · Kannur</span>
         <h1 id="catalog-title">All Products</h1>
       </div>
-      <p>Freshly prepared favourites for celebrations, tea-time and every little craving.</p>
+      <p>Freshly prepared favourites for celebrations, tea-time and every little craving. Add products to your cart, then send your order to WhatsApp for confirmation. Contact us for custom cake requests.</p>
     </section>
 
     <section class="product-section" id="cakes" aria-labelledby="cakes-title">
@@ -6488,11 +6483,23 @@
       const mobileMenu = document.querySelector(".mobile-menu");
       const closeMenuButton = document.querySelector(".close-menu");
 
+      function getMenuFocusables() {
+        return [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')]
+          .filter((element) => element.getClientRects().length > 0);
+      }
+
       function setMenuOpen(isOpen) {
         mobileMenu.classList.toggle("open", isOpen);
         mobileMenu.setAttribute("aria-hidden", String(!isOpen));
         document.body.classList.toggle("menu-open", isOpen);
         menuToggle.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          setTimeout(() => {
+            if (mobileMenu.classList.contains("open")) closeMenuButton.focus();
+          }, 0);
+        } else {
+          menuToggle.focus();
+        }
       }
 
       menuToggle.addEventListener("click", () => {
@@ -6500,7 +6507,6 @@
       });
       closeMenuButton.addEventListener("click", () => {
         setMenuOpen(false);
-        menuToggle.focus();
       });
       mobileMenu.addEventListener("click", (event) => {
         if (event.target === mobileMenu) setMenuOpen(false);
@@ -6508,7 +6514,27 @@
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
           setMenuOpen(false);
-          menuToggle.focus();
+          return;
+        }
+        if (event.key === "Tab" && mobileMenu.classList.contains("open")) {
+          const focusables = getMenuFocusables();
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (!first || !last) return;
+
+          if (!mobileMenu.contains(document.activeElement)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+            return;
+          }
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
       window.addEventListener("scroll", () => {
@@ -6723,5 +6749,6 @@
     </a>
   </div>
 <script src="/seasonal/santa-hat.js"></script>
+ <script src="/seasonal/snowfall.js" defer></script>
 </body>
 </html>

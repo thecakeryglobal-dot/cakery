@@ -20,6 +20,18 @@
   filter: drop-shadow(0 8px 10px rgba(2, 15, 11, 0.34));
   transform: rotate(5deg);
   transform-origin: 55% 78%;
+  animation: cakery-hat-float 3.6s ease-in-out infinite;
+}
+
+@keyframes cakery-hat-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(5deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
 }
 
 .wishlist-btn {
@@ -31,7 +43,15 @@
   .best-card > .cakery-santa-hat,
   .wishlist-card > .cakery-santa-hat {
     top: -18px;
-    right: -10px;
+    right: 0;
     width: clamp(68px, 20%, 92px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card > .cakery-santa-hat,
+  .best-card > .cakery-santa-hat,
+  .wishlist-card > .cakery-santa-hat {
+    animation: none;
   }
 }

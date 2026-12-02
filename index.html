@@ -35,6 +35,7 @@
     },
     {
       "@type": "Bakery",
+      "@id": "https://thecakery.in/#kannur",
       "name": "The Cakery Kannur",
       "parentOrganization": {"@id": "https://thecakery.in/#org"},
       "url": "https://thecakery.in/",
@@ -42,17 +43,21 @@
       "priceRange": "₹₹",
       "servesCuisine": "Cakes, Bakery",
       "address": {"@type": "PostalAddress", "streetAddress": "SN Park Road", "addressLocality": "Kannur", "addressRegion": "Kerala", "postalCode": "670001", "addressCountry": "IN"},
-      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "01:00"}]
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "01:00"}],
+      "areaServed": ["Kannur", "Kerala"]
     },
     {
       "@type": "Bakery",
+      "@id": "https://thecakery.in/#taliparamba",
       "name": "The Cakery Taliparamba",
       "parentOrganization": {"@id": "https://thecakery.in/#org"},
       "url": "https://thecakery.in/",
       "telephone": "+91-8547553300",
       "priceRange": "₹₹",
       "servesCuisine": "Cakes, Bakery",
-      "address": {"@type": "PostalAddress", "streetAddress": "Velapuram", "addressLocality": "Taliparamba", "addressRegion": "Kerala", "postalCode": "670141", "addressCountry": "IN"}
+      "address": {"@type": "PostalAddress", "streetAddress": "Velapuram", "addressLocality": "Taliparamba", "addressRegion": "Kerala", "postalCode": "670141", "addressCountry": "IN"},
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "01:00"}],
+      "areaServed": ["Taliparamba", "Kannur", "Kerala"]
     }
   ]
 }
@@ -118,6 +123,11 @@
       a {
         color: inherit;
         text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--beige-300);
+        outline-offset: 3px;
       }
 
       button,
@@ -281,8 +291,8 @@
       }
 
       .icon-button {
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         border: 1px solid rgba(243, 229, 202, 0.18);
         background: rgba(255, 255, 255, 0.02);
@@ -763,8 +773,8 @@
         z-index: 2;
         display: grid;
         place-items: center;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         border: 1px solid rgba(243, 229, 202, 0.2);
         border-radius: 50%;
         background: rgba(4, 37, 28, 0.72);
@@ -1431,6 +1441,7 @@
       .mobile-menu {
         position: fixed;
         inset: 0;
+        overflow: clip;
         background: rgba(4, 37, 28, 0.96);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
@@ -1471,8 +1482,8 @@
       }
 
       .close-menu {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         border: 1px solid rgba(243, 229, 202, 0.18);
         background: rgba(255,255,255,0.02);
@@ -1815,8 +1826,8 @@
         }
 
         .icon-button {
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
         }
 
         .hero-copy {
@@ -1843,8 +1854,8 @@
         }
 
         .icon-button {
-          width: 36px;
-          height: 36px;
+          width: 44px;
+          height: 44px;
         }
 
         .hero h1 {
@@ -2154,19 +2165,7 @@
 
 @media (max-width: 600px) {
   .social-float {
-    right: 14px;
-    bottom: 18px;
-    gap: 10px;
-  }
-
-  .social-float .social-icon {
-    width: 54px;
-    height: 54px;
-  }
-
-  .social-float .social-icon svg {
-    width: 29px;
-    height: 29px;
+    display: none;
   }
 }
 
@@ -2272,7 +2271,7 @@
             </svg>
           </a>
           <a href="tel:+918547553300" class="primary-btn" target="_blank" rel="noopener noreferrer">Order Now</a> 
-          <button class="icon-button mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <button class="icon-button mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <path d="M3 7h18M3 12h18M3 17h18"></path>
             </svg>
@@ -2281,7 +2280,7 @@
       </nav>
     </header>
 
-    <div class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
       <div class="mobile-menu-inner">
         <div class="mobile-head">
           <a href="#home" class="brand" aria-label="The Cakery home">
@@ -2377,13 +2376,13 @@
               </div>
               <div class="product-body">
                 <div class="product-meta">
-                  <h3 class="product-name">Blue berry</h3>
+                  <h3 class="product-name">Blueberry</h3>
                   <span class="price">From ₹1000</span>
                 </div>
                 <p>Soft cake with creamy layers and sweet blueberry flavour.</p>
                 <div class="product-actions">
                   <a class="text-link" href="tel:+918547553300">Order</a>
-                  <a class="primary-btn cart-cta" href="/cart/?add=Blue%20berry&price=1000">Add to cart</a>
+                  <a class="primary-btn cart-cta" href="/cart/?add=Blueberry&price=1000">Add to cart</a>
                 </div>
               </div>
             </article>
@@ -2474,22 +2473,22 @@
               Our Taliparamba branch is bigger and has a wider range of cakes and snacks. We make birthday, wedding, anniversary and custom cakes. We also sell pastries, brownies, cupcakes, shakes and cafe items like pastas.
             </p>
             <p>
-              We use quality ingredients and prepare every order fresh. With several delivery vehicles, we can handle many orders at once, and delivery is free within 20 km. To order, call or WhatsApp <a href="tel:+91 8547553300">+91 8547553300</a> with the cake, flavour, size, date and delivery address.
+              We use quality ingredients and prepare every order fresh. With several delivery vehicles, we can handle many orders at once, and delivery is free within 20 km. Add standard cakes to your cart; checkout sends your order to WhatsApp for confirmation. For custom cake inquiries or instant support, <a href="tel:+918547553300">call</a> or <a href="https://wa.me/918547553300" target="_blank" rel="noopener noreferrer">WhatsApp +91 85475 53300</a>.
             </p>
             <p>
               Over 1000 happy customers trust us, and we plan to open more outlets so every Keralite can enjoy The Cakery.
             </p>
             <div class="stats" aria-label="The Cakery highlights">
               <div class="stat">
-                <strong class="count-value" data-target="20" data-suffix="km">0km</strong>
+                <strong class="count-value" data-target="20" data-suffix="km">20km</strong>
                 <span>Free delivery range</span>
               </div>
               <div class="stat">
-                <strong class="count-value" data-target="100" data-suffix="%">0%</strong>
+                <strong class="count-value" data-target="100" data-suffix="%">100%</strong>
                 <span>Freshly prepared</span>
               </div>
               <div class="stat">
-                <strong class="count-value" data-target="1000" data-suffix="+">0+</strong>
+                <strong class="count-value" data-target="1000" data-suffix="+">1000+</strong>
                 <span>Happy customers</span>
               </div>
             </div>
@@ -2555,7 +2554,7 @@
             <article class="feature-quote">
               <div class="quote-mark" aria-hidden="true">“</div>
               <blockquote>
-                Yummmm, the cakes! The quality and quantity totally justify the price. Such a cute little space, and I stumbled upon it unexpectedly! Loved the place and will definitely visit again, especially for their burnt Basque cheesecake..
+                Yummmm, the cakes! The quality and quantity totally justify the price. Such a cute little space, and I stumbled upon it unexpectedly! Loved the place and will definitely visit again, especially for their burnt Basque cheesecake.
               </blockquote>
               <footer>
                 <strong>Malavika Pillai</strong><br />
@@ -2567,14 +2566,14 @@
               <article class="review-card">
                 <div class="stars" aria-label="Five star rating">★★★★★</div>
                 <h3>Perfect For Family Events</h3>
-                <p>Each bite of these delightful treats offers a harmonious balance of sweetness and texture.a great treat from 'the cakery'.</p>
+                <p>Each bite of these delightful treats offers a harmonious balance of sweetness and texture. A great treat from The Cakery.</p>
                 <small>Ashish Thekkan</small>
               </article>
 
               <article class="review-card">
                 <div class="stars" aria-label="Five star rating">★★★★★</div>
                 <h3>Delicious And Fresh</h3>
-                <p>Excellent cake! Very soft, fresh and perfect balanced sweetness. Cream quality is really good, not overly sweet.</p>
+                <p>Excellent cake! Very soft, fresh and perfectly balanced in sweetness. The cream is really good, not overly sweet.</p>
                 <small>Akshay Pk</small>
               </article>
 
@@ -2595,11 +2594,11 @@
 
           <div class="faq-list" aria-label="Frequently asked questions">
             <div class="faq-item open">
-              <button class="faq-question" type="button" aria-expanded="true">
+              <button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-branches">
                 <span>Where are your branches located?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
-              <div class="faq-answer" style="max-height: 180px;">
+              <div class="faq-answer" id="faq-branches" style="max-height: 180px;">
                 <div class="faq-answer-inner">
                   We have two branches. The Kannur branch is at SN Park Rd, Kannur, Keralam 670001. The Taliparamba branch is at  Velapuram, Taliparamba, Keralam 670141
                 </div>
@@ -2607,11 +2606,11 @@
             </div>
 
             <div class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
+              <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-cakes">
                 <span>What types of cakes do you make?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer" id="faq-cakes">
                 <div class="faq-answer-inner">
                   We make birthday cakes, wedding cakes, anniversary cakes and custom cakes in many flavours, including chocolate, Black Forest, strawberry, blueberry and Snickers. You can see the full list on our products page.
                 </div>
@@ -2619,23 +2618,23 @@
             </div>
 
             <div class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
+              <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-order">
                 <span>How do I order a cake?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer" id="faq-order">
                 <div class="faq-answer-inner">
-                  Call or WhatsApp +91 85475 53300 with the cake, flavour, size, date and delivery address. We confirm your order in the same chat or call.
+                  Add standard cakes to your cart and send the order to WhatsApp for confirmation. For custom cake requests or instant support, call or WhatsApp +91 85475 53300.
                 </div>
               </div>
             </div>
 
             <div class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
+              <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-delivery">
                 <span>Is delivery free?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer" id="faq-delivery">
                 <div class="faq-answer-inner">
                   Yes, delivery is free within 20 km of our branches. Send your area on WhatsApp, and we will confirm if it is within the free range.
                 </div>
@@ -2643,11 +2642,11 @@
             </div>
 
             <div class="faq-item">
-              <button class="faq-question" type="button" aria-expanded="false">
+              <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-snacks">
                 <span>Do you sell snacks and jar cakes?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer" id="faq-snacks">
                 <div class="faq-answer-inner">
                   Yes. We sell small snacks and jar cakes at the Kannur branch, and a wider range of snacks and cakes at the Taliparamba branch.
                 </div>
@@ -2678,7 +2677,7 @@
                     <span aria-hidden="true">|</span>
                     <a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418126,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="The Cakery, Taliparamba on Google Maps">Taliparamba</a>
                     <span aria-hidden="true">|</span>
-                    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="The Cakery, Pappinisseri on Google Maps">Thalassery</a>
+                    <span>Thalassery (coming soon)</span>
                   </span>
                 </div>
                 <div class="contact-item">
@@ -2734,7 +2733,7 @@
         </span>
 
         <h2 id="order-heading">
-          We Delivered to Your Doorstep!
+          We Deliver to Your Doorstep!
         </h2>
 
         <p>
@@ -2764,7 +2763,7 @@
 </section>
     </main>
 
-    <footer class="footer">
+    <div class="footer">
       <div class="container footer-grid">
         <div>
           <a href="#home" class="brand" aria-label="The Cakery home">
@@ -2833,6 +2832,7 @@
     </a>
   </p>
     </footer>
+    </div>
 
     <script>
       (function () {
@@ -2869,7 +2869,43 @@
           mobileMenu.setAttribute('aria-hidden', String(!nextState));
           document.body.classList.toggle('menu-open', nextState);
           menuToggle && menuToggle.setAttribute('aria-expanded', String(nextState));
+          if (nextState && closeMenuButton) {
+            setTimeout(() => {
+              if (mobileMenu.classList.contains('open')) closeMenuButton.focus();
+            }, 0);
+          } else if (menuToggle) {
+            menuToggle.focus();
+          }
         }
+
+        document.addEventListener('keydown', (event) => {
+          if (!mobileMenu || !mobileMenu.classList.contains('open')) return;
+          if (event.key === 'Escape') {
+            toggleMenu(false);
+            return;
+          }
+          if (event.key !== 'Tab') return;
+
+          const focusables = [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')]
+            .filter((element) => element.getClientRects().length > 0);
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (!first || !last) return;
+
+          if (!mobileMenu.contains(document.activeElement)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+            return;
+          }
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
 
         function scrollToSection(id, behavior) {
           const target = id === 'home' ? document.body : document.getElementById(id);
@@ -2945,6 +2981,7 @@
           const suffix = element.dataset.suffix || '';
           const duration = 1400;
           const startTime = performance.now();
+          element.textContent = `0${suffix}`;
 
           function updateCounter(currentTime) {
             const progress = Math.min((currentTime - startTime) / duration, 1);
@@ -2961,7 +2998,7 @@
           requestAnimationFrame(updateCounter);
         }
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
           counterElements.forEach((element) => {
             const target = Number(element.dataset.target || 0);
             const suffix = element.dataset.suffix || '';
@@ -2974,7 +3011,7 @@
               animateCounter(entry.target);
               observer.unobserve(entry.target);
             });
-          }, { threshold: 0.45 });
+          }, { threshold: 0.1 });
 
           counterElements.forEach((element) => counterObserver.observe(element));
         }
@@ -3126,5 +3163,6 @@
 </div>
 
     <script src="/seasonal/santa-hat.js"></script>
+  <script src="/seasonal/snowfall.js" defer></script>
   </body>
 </html>

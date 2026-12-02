@@ -3,10 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Choose between The Cakery cake menu and dessert menu in Kannur." />
+    <meta name="description" content="Explore The Cakery cake and dessert menus for fresh cakes, desserts and bakery favourites in Kannur and Taliparamba, Kerala." />
     <link rel="canonical" href="https://thecakery.in/menu/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Cakery" />
+    <meta property="og:title" content="Cake &amp; Dessert Menus | The Cakery Kannur &amp; Taliparamba" />
+    <meta property="og:description" content="Browse The Cakery cake and dessert menus for Kannur and Taliparamba." />
+    <meta property="og:url" content="https://thecakery.in/menu/" />
+    <meta property="og:image" content="https://thecakery.in/assets/cakery-logo-transparent.png" />
     <link rel="icon" href="/assets/Cakery-fav-icon.png" />
-    <title>Our Menus | The Cakery</title>
+    <title>Cake &amp; Dessert Menus | The Cakery Kannur &amp; Taliparamba</title>
     <style>
       @font-face {
         font-family: "Metropolis";
@@ -142,6 +148,22 @@
         outline-offset: 4px;
       }
 
+      .page-footer {
+        padding: 18px 0;
+        border-top: 1px solid var(--border);
+        color: var(--text-soft);
+        text-align: center;
+      }
+
+      .page-footer a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--beige-100);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
       @media (max-width: 680px) {
         .site-header {
           min-height: 76px;
@@ -177,16 +199,20 @@
       </header>
 
       <main>
-        <div class="intro">
+        <section class="intro" aria-labelledby="menu-heading">
           <span class="eyebrow">The Cakery Kannur</span>
-          <h1>Download your menu</h1>
+          <h1 id="menu-heading">Download your menu</h1>
           <p>Explore our celebration cakes and choose your perfect flavour.</p>
-        </div>
+        </section>
 
-        <div class="menu-actions" role="group" aria-label="Download the Cakery menu">
+        <section class="menu-actions" role="group" aria-label="Download the Cakery menu">
           <a class="menu-button" href="/assets/Cakery%20Menu/Cakery-Menu.pdf" download="Cakery-Menu.pdf">Download Cake's Menu</a>
-        </div>
+        </section>
       </main>
+      <footer class="page-footer">
+        <p><a href="/locations/">Find our Kannur and Taliparamba branches</a> | <a href="tel:+918547553300">Call +91 85475 53300</a></p>
+      </footer>
     </div>
+  <script src="/seasonal/snowfall.js" defer></script>
   </body>
 </html>
