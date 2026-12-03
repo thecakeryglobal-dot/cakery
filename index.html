@@ -1758,9 +1758,23 @@
         .best-grid,
         .treat-grid,
         .why-wrap,
-        .footer-grid,
         .stats {
           grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px 18px;
+        }
+
+        .footer-grid > :first-child,
+        .footer-grid > :last-child {
+          grid-column: 1 / -1;
+        }
+
+        .footer-grid > :last-child .footer-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px 16px;
         }
 
         .product-card img {

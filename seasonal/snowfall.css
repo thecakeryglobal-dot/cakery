@@ -35,6 +35,13 @@
   filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.65));
 }
 
+@media (max-width: 700px) {
+  .cakery-snowflake-crystal,
+  .cakery-snowflake-particle {
+    filter: none;
+  }
+}
+
 @keyframes cakery-snowfall {
   from {
     transform: translate3d(0, -2vh, 0) rotate(0);

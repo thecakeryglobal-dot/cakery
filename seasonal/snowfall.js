@@ -6,6 +6,9 @@
   function addSnowfall() {
     if (!document.body || document.querySelector(".cakery-snowfall")) return;
 
+    var isSmallScreen = window.matchMedia("(max-width: 700px)").matches;
+    var flakeCount = isSmallScreen ? 12 : 32;
+    var snowflakeCount = isSmallScreen ? 8 : 22;
     var stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
     stylesheet.href = "/seasonal/snowfall.css";
@@ -15,10 +18,10 @@
       layer.className = "cakery-snowfall";
       layer.setAttribute("aria-hidden", "true");
 
-      for (var index = 0; index < 32; index += 1) {
+      for (var index = 0; index < flakeCount; index += 1) {
         var flake = document.createElement("span");
         var duration = 9 + Math.random() * 10;
-        var isSnowflake = index < 22;
+        var isSnowflake = index < snowflakeCount;
 
         flake.className = isSnowflake
           ? "cakery-snowflake cakery-snowflake-crystal"
