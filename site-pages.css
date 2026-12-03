@@ -1089,6 +1089,20 @@ button {
 }
 
 @media (max-width: 768px) {
+  .nav-actions {
+    gap: 12px;
+  }
+
+  .nav-actions > .primary-btn {
+    width: auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    box-shadow: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
   .mobile-toggle {
     border: 0;
     border-radius: 0;
