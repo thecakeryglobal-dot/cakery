@@ -12,19 +12,36 @@
   left: var(--snow-left);
   width: var(--snow-size);
   height: var(--snow-size);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
   opacity: var(--snow-opacity);
   animation: cakery-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
 }
 
+.cakery-snowflake-crystal {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.65));
+}
+
+.cakery-snowflake-crystal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cakery-snowflake-particle {
+  border-radius: 50%;
+  background: #fff;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.65));
+}
+
 @keyframes cakery-snowfall {
   from {
-    transform: translate3d(0, -2vh, 0);
+    transform: translate3d(0, -2vh, 0) rotate(0);
   }
 
   to {
-    transform: translate3d(var(--snow-drift), 104vh, 0);
+    transform: translate3d(var(--snow-drift), 104vh, 0) rotate(180deg);
   }
 }
 

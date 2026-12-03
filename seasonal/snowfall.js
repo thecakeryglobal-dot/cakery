@@ -18,14 +18,34 @@
       for (var index = 0; index < 32; index += 1) {
         var flake = document.createElement("span");
         var duration = 9 + Math.random() * 10;
+        var isSnowflake = index < 22;
 
-        flake.className = "cakery-snowflake";
+        flake.className = isSnowflake
+          ? "cakery-snowflake cakery-snowflake-crystal"
+          : "cakery-snowflake cakery-snowflake-particle";
         flake.style.setProperty("--snow-left", Math.random() * 100 + "%");
-        flake.style.setProperty("--snow-size", 2 + Math.random() * 3 + "px");
-        flake.style.setProperty("--snow-opacity", 0.2 + Math.random() * 0.4);
+        flake.style.setProperty(
+          "--snow-size",
+          (isSnowflake ? 7 + Math.random() * 6 : 2 + Math.random() * 3) + "px"
+        );
+        flake.style.setProperty("--snow-opacity", 0.25 + Math.random() * 0.4);
         flake.style.setProperty("--snow-duration", duration + "s");
         flake.style.setProperty("--snow-delay", -Math.random() * duration + "s");
         flake.style.setProperty("--snow-drift", Math.random() * 80 - 40 + "px");
+
+        if (isSnowflake) {
+          flake.innerHTML =
+            '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+            '<g transform="translate(50 50)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">' +
+            '<path d="M0 0V-43 M0-23L-10-33 M0-23L10-33 M0-43L-6-34 M0-43L6-34"/>' +
+            '<path transform="rotate(60)" d="M0 0V-43 M0-23L-10-33 M0-23L10-33 M0-43L-6-34 M0-43L6-34"/>' +
+            '<path transform="rotate(120)" d="M0 0V-43 M0-23L-10-33 M0-23L10-33 M0-43L-6-34 M0-43L6-34"/>' +
+            '<path transform="rotate(180)" d="M0 0V-43 M0-23L-10-33 M0-23L10-33 M0-43L-6-34 M0-43L6-34"/>' +
+            '<path transform="rotate(240)" d="M0 0V-43 M0-23L-10-33 M0-23L10-33 M0-43L-6-34 M0-43L6-34"/>' +
+            '<path transform="rotate(300)" d="M0 0V-43 M0-23L-10-33 M0-23L10-33 M0-43L-6-34 M0-43L6-34"/>' +
+            "</g></svg>";
+        }
+
         layer.appendChild(flake);
       }
 
