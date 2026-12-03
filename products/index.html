@@ -4440,7 +4440,27 @@
       }
 
       .mobile-toggle {
-        display: inline-flex;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        place-items: center;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .mobile-toggle:hover,
+      .mobile-toggle:focus-visible {
+        transform: none;
+        border: 0;
+        background: transparent;
+      }
+
+      .mobile-toggle .icon {
+        width: 24px;
+        height: 24px;
       }
 
       .mobile-menu {

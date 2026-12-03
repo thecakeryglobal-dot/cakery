@@ -1137,6 +1137,13 @@ button {
     text-align: left;
   }
 
+  .contact-item .location-links {
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px 8px;
+    text-align: left;
+  }
+
   .contact-item > a {
     overflow-wrap: anywhere;
   }

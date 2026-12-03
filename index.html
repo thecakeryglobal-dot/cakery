@@ -1559,6 +1559,51 @@
           grid-template-columns: 1fr;
         }
 
+        .mobile-toggle {
+          display: grid;
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          place-items: center;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        .mobile-toggle:hover,
+        .mobile-toggle:focus-visible {
+          transform: none;
+          border: 0;
+          background: transparent;
+        }
+
+        .mobile-toggle .icon {
+          width: 24px;
+          height: 24px;
+        }
+
+        .contact-item {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .contact-item > strong,
+        .contact-item > a,
+        .contact-item > span {
+          width: 100%;
+          text-align: left;
+        }
+
+        .contact-item > a {
+          overflow-wrap: anywhere;
+        }
+
+        .location-links {
+          justify-content: flex-start;
+        }
+
         .hero-copy {
           padding-top: 50px;
         }
