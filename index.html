@@ -1045,9 +1045,17 @@
       }
 
       .review-layout {
-        display: grid;
-        grid-template-columns: 1.4fr 0.9fr;
-        gap: 24px;
+        --review-side-padding: 8px;
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 8px var(--review-side-padding) 18px;
+        scroll-padding-inline: var(--review-side-padding);
+        scroll-snap-type: x mandatory;
+        scrollbar-color: rgba(243, 229, 202, 0.45) transparent;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
       }
 
       .google-reviews-links {
@@ -1057,42 +1065,28 @@
         margin-top: 18px;
       }
 
-      .feature-quote {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid var(--border);
-        border-radius: 30px;
-        padding: clamp(22px, 3vw, 34px);
-      }
-
-      .quote-mark {
-        font-size: clamp(3rem, 5vw, 5rem);
-        line-height: 1;
-        color: var(--beige-300);
-      }
-
-      .feature-quote blockquote {
-        margin: 0;
-        font-size: clamp(1.4rem, 2vw, 2.2rem);
-        line-height: 1.3;
-        letter-spacing: -0.05em;
-        color: var(--beige-100);
-      }
-
-      .feature-quote footer {
-        margin-top: 22px;
-        color: var(--text-muted);
-      }
-
-      .review-stack {
-        display: grid;
-        gap: 18px;
-      }
-
       .review-card {
-        background: rgba(255,255,255,0.02);
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 20px 18px;
+        display: flex;
+        flex: 0 0 clamp(280px, 38vw, 370px);
+        min-height: 270px;
+        flex-direction: column;
+        padding: 26px;
+        border: 1px solid rgba(255, 250, 244, 0.16);
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 16px 38px rgba(2, 15, 11, 0.16);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        scroll-snap-align: start;
+        transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .review-card:hover {
+          transform: translateY(-4px) scale(1.015);
+          border-color: rgba(255, 250, 244, 0.3);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 44px rgba(2, 15, 11, 0.24);
+        }
       }
 
       .stars {
@@ -1102,17 +1096,17 @@
       }
 
       .review-card p {
+        margin: 14px 0 22px;
+        color: rgba(255, 250, 244, 0.82);
         font-size: 0.98rem;
+        line-height: 1.7;
       }
 
       .review-card small {
+        display: block;
+        margin-top: auto;
         color: rgba(255,250,244,0.72);
         font-size: 0.8rem;
-      }
-
-      .review-link {
-        display: inline-flex;
-        margin-top: 18px;
       }
 
       .faq-list {
@@ -1561,7 +1555,6 @@
       @media (max-width: 1120px) {
         .hero-grid,
         .about-grid,
-        .review-layout,
         .contact-grid {
           grid-template-columns: 1fr;
         }
@@ -2105,7 +2098,6 @@
 
         .treat-card,
         .feature-card,
-        .feature-quote,
         .faq-item,
         .contact-card {
           border-radius: 18px;
@@ -2630,31 +2622,36 @@
             </div>
           </div>
 
-          <div class="review-layout">
-            <article class="feature-quote">
-              <div class="quote-mark" aria-hidden="true">“</div>
-              <blockquote>
-                The cake was well baked, soft and also tasty.
-              </blockquote>
-              <footer>
-                <strong>SAFA T HAMZA</strong><br />
-                <small>5-star Google review · 1 week ago (checked Dec 4, 2026)</small>
-              </footer>
+          <div class="review-layout" role="region" aria-label="Customer reviews" tabindex="0">
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“I have ordered from ‘Cakery’ 3-4 times and all these orders never disappointed me even once. They have never even once compromised in the quality of the cakes. The cake was well baked, soft and also tasty. I’m sure If you choose ‘Cakery’ once you would choose it again and again sure. Also the staff service and delivery service are also really appreciable.”</p>
+              <small>Safa T Hamza · Google review</small>
             </article>
 
-            <div class="review-stack">
-              <article class="review-card">
-                <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
-                <p>“Absolutely loved the cake—it was super tasty! I really appreciate how helpful they were in replacing the cake without any hassle. Great customer service.”</p>
-                <small>Santheena Mk · Google review · 1 week ago (checked Dec 4, 2026)</small>
-              </article>
+            <article class="review-card">
+              <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+              <p>“Absolutely loved the cake—it was super tasty! I really appreciate how helpful they were in replacing the cake without any hassle. Great customer service.”</p>
+              <small>Santheena Mk · Google review</small>
+            </article>
 
-              <article class="review-card">
-                <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-                <p>“Their service was really commendable. I have placed a late night order and they delivered it in no time! Food was really good too! …”</p>
-                <small>Dijina · Google review · 4 days ago (checked Dec 4, 2026)</small>
-              </article>
-            </div>
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“Their service was really commendable. I have placed a late night order and they delivered it in no time! Food was really good too! Would love to visit the cafe in person someday. Thank you!”</p>
+              <small>Dijina · Google review</small>
+            </article>
+
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“The cake was absolutely delicious! We are from Kochi. We randomly chose a cake shop from Google, but it turned out to be totally worth it. We ordered a chocolate cake, and it was one of the best chocolate truffle cakes we’ve ever had. All my friends loved it! The late-night delivery was also amazing. Thank you so much!”</p>
+              <small>Sukanya Suku · Google review</small>
+            </article>
+
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>“They do an amazing job with customized cakes. All of their desserts are amazing as well.”</p>
+              <small>Zuh work · Google review</small>
+            </article>
           </div>
           <div class="google-reviews-links">
             <a class="link-btn" href="https://www.google.com/maps/place/The+Cakery/@11.8709339,75.360726,17z/data=!4m8!3m7!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!9m1!1b1!16s%2Fg%2F11njfgp162" target="_blank" rel="noopener noreferrer">Read all Kannur reviews on Google</a>
