@@ -146,7 +146,6 @@ button {
   color: var(--beige-100);
 }
 
-.nav-item a:hover::after,
 .nav-item a:focus-visible::after,
 .nav-item.active a::after {
   transform: scaleX(1);
@@ -745,6 +744,10 @@ button {
   columns: 2;
   column-gap: 48px;
   max-width: 980px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid rgba(255, 249, 239, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.045);
   color: rgba(255, 249, 239, 0.78);
   font-size: 1rem;
   line-height: 1.85;
@@ -816,7 +819,7 @@ button {
 }
 
 .about-faq .faq-list {
-  max-width: 860px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -826,8 +829,42 @@ button {
 }
 
 .about-faq .faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  list-style: none;
+  cursor: pointer;
   color: #fff9ef;
   transition: color var(--transition);
+}
+
+.about-faq .faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-faq .faq-list summary::after {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  color: #fff9ef;
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.about-faq .faq-list details[open] summary::after {
+  color: #f3d6a4;
+  content: "−";
+}
+
+.about-faq .faq-list summary:focus-visible {
+  outline: 2px solid #f3e5ca;
+  outline-offset: 3px;
 }
 
 .about-faq .faq-list details[open] summary {
