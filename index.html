@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Order the best cakes in Kannur from The Cakery. Birthday, wedding and custom cakes from ₹800. Free delivery within 20 km. Order on WhatsApp."
+      content="Order fresh cakes in Kannur from The Cakery. Birthday, wedding and custom cakes from ₹700. Free delivery in 20km. Order on WhatsApp."
     />
     <link rel="canonical" href="https://thecakery.in/">
     <link rel="icon" href="/assets/Cakery-fav-icon.png">
@@ -62,8 +62,41 @@
   ]
 }
 </script>
-    <title>Best Cakes in Kannur | Free 20 km Delivery | The Cakery</title>
+    <title>Best Cakes in Kannur | Free Delivery in 20km | The Cakery</title>
     <style>
+      @view-transition {
+        navigation: auto;
+      }
+
+      ::view-transition-old(root) {
+        animation: cakery-page-exit 180ms ease-in both;
+      }
+
+      ::view-transition-new(root) {
+        animation: cakery-page-enter 260ms ease-out both;
+      }
+
+      @keyframes cakery-page-exit {
+        to {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+      }
+
+      @keyframes cakery-page-enter {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+        }
+      }
+
       @font-face {
         font-family: "Metropolis"; 
         src: url("/assets/Fonts Used/metropolis-regular.woff2") format("woff2");
@@ -2292,12 +2325,6 @@
   font-weight: 700;
 }
 
-#order .free-delivery-label strong {
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 700;
-}
-
 @media (max-width: 768px) {
   #order .order-panel {
     grid-template-columns: 1fr;
@@ -2392,7 +2419,7 @@
             <!-- <span class="eyebrow">Premium cakes in Kannur</span> -->
             <h1 id="home-heading">We Bring You the <span class="hero-highlight">Best Cakes</span> in Kannur</h1>
             <p>
-              The Cakery makes fresh cakes in Kannur for birthdays, weddings and anniversaries. Pick a flavour or ask for a custom design. Delivery is free within 20 km.
+              The Cakery makes fresh cakes in Kannur and Taliparamba for birthdays, weddings and anniversaries. Pick a flavour or ask for a custom design. Enjoy free delivery in 20km of our branches.
             </p>
             <div class="hero-actions">
               <a href="/locations/" class="primary-btn" aria-label="View Cakery locations in Kannur and Taliparamba">Our Locations</a>
@@ -2415,10 +2442,10 @@
           <div class="section-head">
             <div>
               <!-- <span class="eyebrow">Signature collection</span> -->
-              <h2 id="cakes-heading">Our Cake Collection</h2>
+              <h2 id="cakes-heading">Our Cakes in Kannur</h2>
             </div>
             <p>
-              From elegant classics to celebration centrepieces, every cake is crafted to make the moment feel memorable.
+              From classic Black Forest to rich Snickers, every one of our cakes in Kannur is baked fresh. Pick a favourite or ask for a custom design.
             </p>
           </div>
 
@@ -2538,16 +2565,16 @@
             <!-- <span class="eyebrow">About the cakery</span> -->
             <h2 id="about-heading">What Is The Cakery?</h2>
             <p>
-              The Cakery is a cafe and cake shop in Kannur, Kerala run by The Borma & Co. We started in Kannur and later opened a second branch in Taliparamba. We will soon open our outlet in Thalassery and Kanhangad. Our Kannur branch is the place for cakes in Kannur, small snacks and jar cakes.
+              The Cakery is a cafe and cake shop in Kannur, Kerala, run by The Borma &amp; Co. We started in Kannur and opened a second branch in Taliparamba. Thalassery and Kanhangad are coming soon.
             </p>
             <p>
-              Our Taliparamba branch is bigger and has a wider range of cakes and snacks. We make birthday, wedding, anniversary and custom cakes. We also sell pastries, brownies, cupcakes, shakes and cafe items like pastas.
+              Our Kannur branch is the place for cakes in Kannur, small snacks and jar cakes. Our Taliparamba branch is bigger, with a wider range of cakes and snacks. We make birthday, wedding, anniversary and custom cakes. We also sell pastries, brownies, cupcakes, shakes and cafe items like pasta.
             </p>
             <p>
-              We use quality ingredients and prepare every order fresh. With several delivery vehicles, we can handle many orders at once, and delivery is free within 20 km. Add standard cakes to your cart; checkout sends your order to WhatsApp for confirmation. For custom cake inquiries or instant support, <a href="tel:+918547553300">call</a> or <a href="https://wa.me/918547553300" target="_blank" rel="noopener noreferrer">WhatsApp +91 85475 53300</a>.
+              We use quality ingredients and prepare every order fresh. Delivery is free in 20km of our branches, and our delivery vehicles can handle many orders at once. Add standard cakes to your cart. Checkout sends your order to WhatsApp for confirmation. For custom cakes or quick help, <a href="tel:+918547553300">call</a> or <a href="https://wa.me/918547553300" target="_blank" rel="noopener noreferrer">WhatsApp +91 85475 53300</a>.
             </p>
             <p>
-              Over 1000 happy customers trust us, and we plan to open more outlets so every Keralite can enjoy The Cakery.
+              Over 1000 happy customers trust us. We plan to open more outlets so every Keralite can enjoy The Cakery.
             </p>
             <div class="stats" aria-label="The Cakery highlights">
               <div class="stat">
@@ -2559,7 +2586,7 @@
                 <span>Freshly prepared</span>
               </div>
               <div class="stat">
-                <strong class="count-value" data-target="1000" data-suffix="+">1000+</strong>
+                <strong class="count-value" data-target="15000" data-format="compact">15K</strong>
                 <span>Happy customers</span>
               </div>
             </div>
@@ -2579,7 +2606,7 @@
           <div class="section-head">
             <div>
               <!-- <span class="eyebrow">The difference</span> -->
-              <h2 id="why-heading">Why choose us</h2>
+              <h2 id="why-heading">Why Choose The Cakery for Cakes in Kannur</h2>
             </div>
             <p>Thoughtful details from the first message to the final slice.</p>
           </div>
@@ -2617,7 +2644,7 @@
           <div class="section-head">
             <div>
               <!-- <span class="eyebrow">Testimonials</span> -->
-              <h2 id="reviews-heading">What Our Customers Say</h2>
+              <h2 id="reviews-heading">What Customers Say About Our Cakes in Kannur</h2>
             </div>
           </div>
 
@@ -2749,9 +2776,9 @@
                 <div class="contact-item">
                   <strong>Location</strong>
                   <span class="location-links">
-                    <a href="https://www.google.com/maps/place/The+Cakery/@11.8709391,75.3581511,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!16s%2Fg%2F11njfgp162?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="The Cakery, Kannur on Google Maps">Kannur</a>
+                    <a href="https://www.google.com/maps/place/The+Cakery/@11.8709339,75.3581511,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!16s%2Fg%2F11njfgp162?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="The Cakery, Kannur on Google Maps">Kannur</a>
                     <span aria-hidden="true">|</span>
-                    <a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418126,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="The Cakery, Taliparamba on Google Maps">Taliparamba</a>
+                    <a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418074,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="The Cakery, Taliparamba on Google Maps">Taliparamba</a>
                     <span aria-hidden="true">|</span>
                     <span>Thalassery (coming soon)</span>
                   </span>
@@ -2805,15 +2832,15 @@
 
       <div class="order-content">
         <span class="eyebrow" style="color: var(--green-900);">
-          DELIVERY SERVICE AVAILABLE
+          FREE DELIVERY IN 20KM
         </span>
 
         <h2 id="order-heading">
-          We Deliver to Your Doorstep!
+          Free Delivery in 20km for Your Cakes in Kannur
         </h2>
 
         <p>
-          Enjoy freshly baked cakes in Kannur from The Cakery, with free home delivery within 20 km!.
+          Enjoy freshly baked cakes in Kannur from The Cakery. Home delivery is free in 20km of our Kannur and Taliparamba branches. Send your area on WhatsApp, and we will confirm.
         </p>
 
         <a href="tel:+918547553300" class="primary-btn">
@@ -2824,13 +2851,12 @@
       <div class="order-visual">
         <img
           src="https://res.cloudinary.com/nhzcvnqi/image/upload/f_auto,q_auto/81012"
-          alt="The Cakery car delivering fresh cakes in Kannur with free home delivery within 20 km."
+          alt="The Cakery car delivering fresh cakes in Kannur with free delivery in 20km"
           loading="lazy"
         >
 
         <div class="free-delivery-label">
-          <span>FREE DELIVERY</span>
-          <strong>WITHIN 20 KM</strong>
+          <span>FREE DELIVERY IN 20KM</span>
         </div>
       </div>
 
@@ -2845,8 +2871,9 @@
           <a href="#home" class="brand" aria-label="The Cakery home">
             <img class="brand-logo" src="/assets/cakery-logo-transparent.png" alt="The Cakery" />
           </a>
-          <p>Premium cakes, pastries, snacks and bakery treats in Kannur.
+          <p>Fresh cakes, pastries, snacks and bakery treats in Kannur and Taliparamba. Free delivery in 20km.</p>
           <p>Proudly under The Borma &amp; Co.</p>
+          <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thecakeryglobal%40gmail.com">thecakeryglobal@gmail.com</a></p>
           <div class="socials" aria-label="Social links">
             <a href="https://www.instagram.com/the_cakery.in/" aria-label="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2887,16 +2914,18 @@
             <li><a href="/" data-section="faq">FAQ</a></li>
             <li><a href="/contact/">Contact</a></li>
             <li><a href="tel:+918547553300">Delivery</a></li>
+            <li><a href="/locations/">Visit Us</a></li>
           </ul>
         </div>
 
         <div>
           <h3 style="margin: 0 0 14px; font-size: 1.1rem;">Location</h3>
           <ul class="footer-links">
-            <li><a href="https://www.google.com/maps/place/The+Cakery/@11.8709391,75.3581511,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!16s%2Fg%2F11njfgp162?authuser=0&entry=ttu&g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Kannur location">Kannur</a></li>
-            <li><a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418126,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&entry=ttu&g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Taliparamba location">Taliparamba</a></li>
+            <li><a href="https://www.google.com/maps/place/The+Cakery/@11.8709339,75.3581511,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!16s%2Fg%2F11njfgp162?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Kannur location">Kannur</a></li>
+            <li>Pappinisseri</li>
+            <li><a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418074,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Taliparamba location">Taliparamba</a></li>
             <li>Thalassery</li>
-            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thecakeryglobal%40gmail.com" aria-label="Email The Cakery">thecakeryglobal@gmail.com</a></li>
+            <li>Kanhangad</li>
           </ul>
         </div>
       </div>
@@ -3050,21 +3079,29 @@
 
         const counterElements = document.querySelectorAll('.count-value');
 
+        function formatCounter(value, element) {
+          const suffix = element.dataset.suffix || '';
+          const formattedValue = element.dataset.format === 'compact'
+            ? new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 2 }).format(value)
+            : String(value);
+
+          return `${formattedValue}${suffix}`;
+        }
+
         function animateCounter(element) {
           if (!element) return;
 
           const target = Number(element.dataset.target || 0);
-          const suffix = element.dataset.suffix || '';
           const duration = 1400;
           const startTime = performance.now();
-          element.textContent = `0${suffix}`;
+          element.textContent = formatCounter(0, element);
 
           function updateCounter(currentTime) {
             const progress = Math.min((currentTime - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             const value = Math.round(target * eased);
 
-            element.textContent = `${value}${suffix}`;
+            element.textContent = formatCounter(value, element);
 
             if (progress < 1) {
               requestAnimationFrame(updateCounter);
@@ -3077,8 +3114,7 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
           counterElements.forEach((element) => {
             const target = Number(element.dataset.target || 0);
-            const suffix = element.dataset.suffix || '';
-            element.textContent = `${target}${suffix}`;
+            element.textContent = formatCounter(target, element);
           });
         } else {
           const counterObserver = new IntersectionObserver((entries, observer) => {

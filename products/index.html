@@ -3564,6 +3564,39 @@
 </script>
   <title>Cakes, Jar Cakes &amp; Snacks in Kannur &amp; Taliparamba | The Cakery</title>
   <style>
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+      animation: cakery-page-exit 180ms ease-in both;
+    }
+
+    ::view-transition-new(root) {
+      animation: cakery-page-enter 260ms ease-out both;
+    }
+
+    @keyframes cakery-page-exit {
+      to {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes cakery-page-enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+      }
+    }
+
     @font-face {
       font-family: "Metropolis";
       src: url("/assets/Fonts Used/metropolis-regular.woff2") format("woff2");
@@ -6457,8 +6490,9 @@
         <a href="/" class="brand" aria-label="The Cakery home">
           <img class="brand-logo" src="/assets/cakery-logo-transparent.png" alt="The Cakery" />
         </a>
-        <p>Premium cakes, pastries, snacks and bakery treats in Kannur.</p>
+        <p>Fresh cakes, pastries, snacks and bakery treats in Kannur and Taliparamba. Free delivery in 20km.</p>
         <p>Proudly under The Borma &amp; Co.</p>
+        <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thecakeryglobal%40gmail.com" aria-label="Email The Cakery">thecakeryglobal@gmail.com</a></p>
         <div class="socials" aria-label="Social links">
           <a href="https://www.instagram.com/the_cakery.in/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6499,16 +6533,18 @@
           <li><a href="/#faq">FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="tel:+918547553300">Delivery</a></li>
+          <li><a href="/locations/">Visit Us</a></li>
         </ul>
       </div>
 
       <div>
         <h2>Location</h2>
         <ul class="footer-links">
-          <li><a href="https://www.google.com/maps/place/The+Cakery/@11.8709391,75.3581511,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!16s%2Fg%2F11njfgp162?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Kannur location">Kannur</a></li>
-          <li><a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418126,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Taliparamba location">Taliparamba</a></li>
+          <li><a href="https://www.google.com/maps/place/The+Cakery/@11.8709339,75.3581511,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43d001789dff7:0xc208d4a071e9db2e!8m2!3d11.8709339!4d75.360726!16s%2Fg%2F11njfgp162?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Kannur location">Kannur</a></li>
+          <li>Pappinisseri</li>
+          <li><a href="https://www.google.com/maps/place/The+Cakery,+Taliparamba/@12.0418074,75.3616029,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba43f002e11816b:0x3c5f12e0c2ec7258!8m2!3d12.0418074!4d75.3641778!16s%2Fg%2F11zdbv_xpz?authuser=0&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Taliparamba location">Taliparamba</a></li>
           <li>Thalassery</li>
-          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thecakeryglobal%40gmail.com" aria-label="Email The Cakery">thecakeryglobal@gmail.com</a></li>
+          <li>Kanhangad</li>
         </ul>
       </div>
     </div>
